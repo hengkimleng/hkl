@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QlinicOS Dental — App Demo</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="app-sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">🦷</span>
+      <span data-i18n="brand.name">QlinicOS Dental</span>
+    </a>
+    <nav class="side-nav">
+      <button class="side-link active" data-view="dashboard"><span class="ic">📊</span><span data-i18n="app.sidebar.dashboard">Dashboard</span></button>
+      <button class="side-link" data-view="registration"><span class="ic">🧾</span><span data-i18n="app.sidebar.registration">Registration</span></button>
+      <button class="side-link" data-view="appointments"><span class="ic">📅</span><span data-i18n="app.sidebar.appointments">Appointments</span></button>
+      <button class="side-link" data-view="dentalchart"><span class="ic">🦷</span><span data-i18n="app.sidebar.dentalChart">Dental Chart</span></button>
+      <button class="side-link" data-view="copilot"><span class="ic">🤖</span><span data-i18n="app.sidebar.copilot">AI Copilot</span></button>
+      <button class="side-link" data-view="billing"><span class="ic">💳</span><span data-i18n="app.sidebar.billing">Billing</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="lang-toggle dark btn-block" style="width:100%;margin-bottom:8px;" data-i18n="nav.lang">ខ្មែរ</button>
+      <a href="index.html" class="side-link" style="color:rgba(255,255,255,0.6)" data-i18n="app.sidebar.backSite">← Back to Website</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <div class="topbar-title" data-view-title>Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <span class="demo-badge" data-i18n="app.demoBadge">Demo Mode</span>
+      </div>
+    </div>
+
+    <div class="app-content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="view active" id="view-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card teal">
+            <div class="label" data-i18n="dash.todayAppts">Today's Appointments</div>
+            <div class="value" id="statAppts">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label" data-i18n="dash.waiting">Patients Waiting</div>
+            <div class="value" id="statWaiting">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label" data-i18n="dash.revenue">Revenue Today</div>
+            <div class="value" id="statRevenue">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label" data-i18n="dash.pendingLab">Pending Lab Orders</div>
+            <div class="value" id="statLab">0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="dash.upcoming">Upcoming Appointments</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="dash.col.patient">Patient</th>
+                  <th data-i18n="appt.date">Date</th>
+                  <th data-i18n="dash.col.time">Time</th>
+                  <th data-i18n="dash.col.dentist">Dentist</th>
+                  <th data-i18n="dash.col.reason">Reason</th>
+                  <th data-i18n="dash.col.status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashApptTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REGISTRATION ===== -->
+      <section class="view" id="view-registration">
+        <div class="panel">
+          <h2 data-i18n="reg.title">Patient Registration</h2>
+          <form id="patientForm">
+            <div class="form-cols">
+              <div class="form-row">
+                <label data-i18n="reg.fullName">Full Name</label>
+                <input type="text" id="pName" required />
+              </div>
+              <div class="form-row">
+                <label data-i18n="reg.phone">Phone Number</label>
+                <input type="tel" id="pPhone" required />
+              </div>
+            </div>
+            <div class="form-cols">
+              <div class="form-row">
+                <label data-i18n="reg.dob">Date of Birth</label>
+                <input type="date" id="pDob" />
+              </div>
+              <div class="form-row">
+                <label data-i18n="reg.gender">Gender</label>
+                <select id="pGender">
+                  <option value="male" data-i18n="reg.gender.male">Male</option>
+                  <option value="female" data-i18n="reg.gender.female">Female</option>
+                  <option value="other" data-i18n="reg.gender.other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label data-i18n="reg.address">Address</label>
+              <input type="text" id="pAddress" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="reg.submit">Register Patient</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="reg.listTitle">Registered Patients</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="reg.col.name">Name</th>
+                  <th data-i18n="reg.col.phone">Phone</th>
+                  <th data-i18n="reg.col.dob">Date of Birth</th>
+                  <th data-i18n="reg.col.gender">Gender</th>
+                  <th data-i18n="reg.col.actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APPOINTMENTS ===== -->
+      <section class="view" id="view-appointments">
+        <div class="panel">
+          <h2 data-i18n="appt.title">Schedule Appointment</h2>
+          <form id="apptForm">
+            <div class="form-row">
+              <label data-i18n="appt.patient">Patient</label>
+              <select id="aPatient" required>
+                <option value="" data-i18n="appt.selectPatient">Select a patient…</option>
+              </select>
+            </div>
+            <div class="form-cols">
+              <div class="form-row">
+                <label data-i18n="appt.date">Date</label>
+                <input type="date" id="aDate" required />
+              </div>
+              <div class="form-row">
+                <label data-i18n="appt.time">Time</label>
+                <input type="time" id="aTime" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <label data-i18n="appt.dentist">Dentist</label>
+              <input type="text" id="aDentist" placeholder="Dr. Sok Dara" />
+            </div>
+            <div class="form-row">
+              <label data-i18n="appt.reason">Reason</label>
+              <input type="text" id="aReason" data-i18n-placeholder="appt.reason.placeholder" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="appt.submit">Schedule Appointment</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="appt.listTitle">All Appointments</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="dash.col.patient">Patient</th>
+                  <th data-i18n="appt.date">Date</th>
+                  <th data-i18n="dash.col.time">Time</th>
+                  <th data-i18n="dash.col.dentist">Dentist</th>
+                  <th data-i18n="dash.col.reason">Reason</th>
+                  <th data-i18n="dash.col.status">Status</th>
+                  <th data-i18n="reg.col.actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="apptTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DENTAL CHART ===== -->
+      <section class="view" id="view-dentalchart">
+        <div class="panel">
+          <h2 data-i18n="chart.title">Dental Chart</h2>
+          <div class="form-row" style="max-width:360px;">
+            <label data-i18n="chart.selectPatient">Select Patient</label>
+            <select id="chartPatient">
+              <option value="" data-i18n="appt.selectPatient">Select a patient…</option>
+            </select>
+          </div>
+
+          <div id="chartArea">
+            <p style="color:var(--muted);font-size:14px;" data-i18n="chart.needPatient">Please select a patient to view their dental chart.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== AI COPILOT ===== -->
+      <section class="view" id="view-copilot">
+        <div class="panel">
+          <h2 data-i18n="copilot.title">AI Copilot — Clinical Scribe</h2>
+          <div class="notice-banner" data-i18n="copilot.notice">Demo mode: template-based note generation (not a live AI model).</div>
+
+          <div class="panel-grid">
+            <div>
+              <div class="form-row">
+                <label data-i18n="copilot.inputLabel">Doctor's Notes (dictation)</label>
+                <textarea id="copilotInput" rows="8" data-i18n-placeholder="copilot.placeholder"></textarea>
+              </div>
+              <button class="btn btn-primary" id="copilotGenerate" data-i18n="copilot.generate">Generate SOAP Note</button>
+            </div>
+            <div>
+              <h2 data-i18n="copilot.outputTitle" style="font-size:15px;">Generated SOAP Note</h2>
+              <div id="copilotOutput">
+                <p style="color:var(--muted);font-size:14px;" data-i18n="copilot.empty">Enter dictation above and click Generate to see the SOAP note.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BILLING ===== -->
+      <section class="view" id="view-billing">
+        <div class="panel-grid">
+          <div class="panel">
+            <h2 data-i18n="bill.title">Billing &amp; Invoicing</h2>
+            <div class="form-row">
+              <label data-i18n="bill.patient">Patient</label>
+              <select id="bPatient">
+                <option value="" data-i18n="appt.selectPatient">Select a patient…</option>
+              </select>
+            </div>
+            <div class="form-cols">
+              <div class="form-row">
+                <label data-i18n="bill.item">Treatment / Item</label>
+                <input type="text" id="bItem" data-i18n-placeholder="bill.item.placeholder" />
+              </div>
+              <div class="form-row">
+                <label data-i18n="bill.price">Price ($)</label>
+                <input type="number" id="bPrice" min="0" step="0.01" />
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="bAddItem" data-i18n="bill.addItem">Add Item</button>
+
+            <h2 style="margin-top:22px;font-size:15px;" data-i18n="bill.items">Invoice Items</h2>
+            <ul class="invoice-items" id="invoiceItems">
+              <li style="color:var(--muted);" data-i18n="bill.noItems">No items added yet.</li>
+            </ul>
+            <div class="invoice-total">
+              <span data-i18n="bill.total">Total</span>
+              <span id="invoiceTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:16px;" id="bGenerate" data-i18n="bill.generate">Generate Invoice</button>
+          </div>
+
+          <div class="panel">
+            <h2 data-i18n="bill.listTitle">Invoices</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="bill.col.id">Invoice #</th>
+                    <th data-i18n="bill.col.patient">Patient</th>
+                    <th data-i18n="bill.col.date">Date</th>
+                    <th data-i18n="bill.col.total">Total</th>
+                    <th data-i18n="bill.col.status">Status</th>
+                    <th data-i18n="bill.col.actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
